@@ -18,7 +18,7 @@ The skip implementation would scan differently. First of all, it divides the ind
 - Scan from the root down to the first tuple `(1,1)`
 - Knowing that the prefix is 1, we can now start a scan from root for `a=1 AND b=3`. We end up at tuple `(1,3)`
 - Next tuple is `(1,4)`, which means it is now impossible to find any more matching tuples within the prefix of `a=1`. We start again from the root to find the first tuple `a>1`.
-- We find the next prefix is 2, so our next scan from root will be `a=1 AND b=3`. We end up at tuple `(3,1)`. This is not equal to the prefix we were looking for! This means there must be no matching tuple with `a=2`.
+- We find the next prefix is 2, so our next scan from root will be `a=2 AND b=3`. We end up at tuple `(3,1)`. This is not equal to the prefix we were looking for! This means there must be no matching tuple with `a=2`.
 - We restart a scan from root for `a=3 AND b=3`. We find `(3,4)`. This does not match either and we can be sure there are no other matches within prefix 3, so we can start another scan from root for `a>3`.
 This continues until the end of the index.
 
